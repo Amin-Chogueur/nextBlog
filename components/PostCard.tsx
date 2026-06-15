@@ -35,9 +35,9 @@ export default function PostCard({ post }: { post: TPost }) {
 
         {/* Tags */}
         <div className="flex flex-wrap gap-2">
-          {post.tags?.map((tag) => (
+          {post.tags?.map((tag, i) => (
             <span
-              key={tag}
+              key={i}
               className="px-2 py-1 text-xs rounded-full bg-zinc-800 text-zinc-300"
             >
               #{tag}

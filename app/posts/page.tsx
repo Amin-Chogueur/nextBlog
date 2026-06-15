@@ -2,6 +2,8 @@ import NoPosts from "@/components/NoPosts";
 import PostCard from "@/components/PostCard";
 import { connectDB } from "@/lib/db";
 import { Post } from "@/models/postModel";
+import { User } from "@/models/userModel";
+import { Category } from "@/models/categoryModel";
 import { TPost } from "@/types/post";
 import Link from "next/link";
 
@@ -10,14 +12,16 @@ export default async function Posts() {
   const posts = await Post.find()
     .populate({
       path: "user",
+      model: User,
       select: "name  role -_id",
     })
     .populate({
       path: "categories",
+      model: Category,
       select: "title -_id",
     })
     .lean();
-  console.log(posts);
+
   return (
     <div className="min-h-screen bg-zinc-950 text-white p-8">
       <div className="max-w-7xl mx-auto">
